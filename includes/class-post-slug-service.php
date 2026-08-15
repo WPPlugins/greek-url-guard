@@ -54,7 +54,7 @@ final class Post_Slug_Service {
 	 */
 	public function register() {
 		add_filter( 'wp_insert_post_data', array( $this, 'filter_insert_post_data' ), 10, 4 );
-		add_action( 'wp_after_insert_post', array( $this, 'repair_empty_slug_after_insert' ), 20, 4 );
+		add_action( 'wp_after_insert_post', array( $this, 'repair_empty_slug_after_insert' ), 100, 4 );
 	}
 
 	/**
@@ -101,7 +101,7 @@ final class Post_Slug_Service {
 	}
 
 	/**
-	 * Repairs empty slugs left by editor auto-draft flows after a real save.
+	 * Repairs editor-generated draft slugs after a real save.
 	 *
 	 * @param int           $post_id     Post ID.
 	 * @param \WP_Post      $post        Post object after insert.
@@ -156,8 +156,9 @@ final class Post_Slug_Service {
 			: $this->is_unpublished_status( $status );
 		$replaceable_placeholder = $this->is_auto_draft_placeholder_slug( $current_slug )
 			|| ( $was_unpublished && $this->is_generated_id_placeholder_slug( $current_slug, $post_id ) );
+		$replaceable_greek_slug  = $was_unpublished && $this->is_likely_auto_generated_greek_slug_for_title( $current_slug, $title );
 
-		if ( '' !== $current_slug && ! $replaceable_placeholder ) {
+		if ( '' !== $current_slug && ! $replaceable_placeholder && ! $replaceable_greek_slug ) {
 			return;
 		}
 
@@ -389,17 +390,65 @@ final class Post_Slug_Service {
 	 * @return bool
 	 */
 	private function is_likely_auto_generated_greek_slug( $slug, $data, $postarr, $unsanitized_postarr ) {
+		$title = $this->current_title( $data, $postarr, $unsanitized_postarr );
+
+		return $this->is_likely_auto_generated_greek_slug_for_title( $slug, $title );
+	}
+
+	/**
+	 * Detects a Greek slug WordPress generated from a known title.
+	 *
+	 * @param string $slug  Candidate slug.
+	 * @param string $title Current title.
+	 * @return bool
+	 */
+	private function is_likely_auto_generated_greek_slug_for_title( $slug, $title ) {
 		if ( ! $this->contains_greek( $slug ) ) {
 			return false;
 		}
 
-		$title = $this->current_title( $data, $postarr, $unsanitized_postarr );
+		$title = trim( (string) $title );
 
 		if ( '' === $title ) {
 			return false;
 		}
 
-		return $this->normalize_slug_for_compare( $slug ) === $this->normalize_slug_for_compare( $title );
+		$normalized_slug  = $this->normalize_slug_for_compare( $slug );
+		$normalized_title = $this->normalize_slug_for_compare( $title );
+
+		if ( $this->slug_matches_title( $normalized_slug, $normalized_title ) ) {
+			return true;
+		}
+
+		$max_length      = (int) $this->settings->get( 'max_slug_length' );
+		$greeklish_slug  = $this->slug_generator->make_slug( rawurldecode( (string) $slug ), $max_length );
+		$greeklish_title = $this->slug_generator->make_slug( $title, $max_length );
+
+		return $this->slug_matches_title( $greeklish_slug, $greeklish_title );
+	}
+
+	/**
+	 * Compares a candidate slug with a generated title slug.
+	 *
+	 * @param string $slug  Candidate slug.
+	 * @param string $title Generated title slug.
+	 * @return bool
+	 */
+	private function slug_matches_title( $slug, $title ) {
+		$slug  = trim( (string) $slug, '-' );
+		$title = trim( (string) $title, '-' );
+
+		if ( '' === $slug || '' === $title ) {
+			return false;
+		}
+
+		if ( $slug === $title ) {
+			return true;
+		}
+
+		$slug_without_suffix = preg_replace( '/-\d+$/', '', $slug );
+
+		return is_string( $slug_without_suffix ) && $slug_without_suffix === $title;
 	}
 
 	/**

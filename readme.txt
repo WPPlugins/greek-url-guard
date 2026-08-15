@@ -2,9 +2,9 @@
 Contributors: kaxrist
 Tags: greek, slugs, permalinks, seo, media
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,12 +110,16 @@ Greek URL Guard does not send data to external services, does not use cookies, a
 
 == Changelog ==
 
+= 1.0.1 =
+
+* Fix WooCommerce product slugs after delayed draft publishing.
+
 = 1.0.0 =
 
 * Initial public release.
 
 == Upgrade Notice ==
 
-= 1.0.0 =
+= 1.0.1 =
 
-Initial public release.
+Fixes WooCommerce product slug conversion when publishing products after draft editing.
