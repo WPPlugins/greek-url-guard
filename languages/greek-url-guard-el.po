@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Greek URL Guard 1.0.1\n"
+"Project-Id-Version: Greek URL Guard 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/greek-url-guard\n"
 "POT-Creation-Date: 2026-06-05 00:00+0000\n"
 "PO-Revision-Date: 2026-06-05 00:00+0000\n"
@@ -15,6 +15,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Codex\n"
 "X-Domain: greek-url-guard\n"
+
+#: includes/class-admin.php:247
+msgid "Turns the plugin’s automatic slug and upload filename cleanup on or off. When disabled, Greek URL Guard keeps its settings but does not modify new slugs or filenames."
+msgstr "Ενεργοποιεί ή απενεργοποιεί την αυτόματη μετατροπή των slugs και των ονομάτων αρχείων. Όταν είναι απενεργοποιημένη, το Greek URL Guard διατηρεί τις ρυθμίσεις του, αλλά δεν αλλάζει τα νέα slugs και ονόματα αρχείων."
 
 #: includes/class-admin.php:335
 msgid "Article title in Greek"

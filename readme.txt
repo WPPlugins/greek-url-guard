@@ -2,9 +2,9 @@
 Contributors: kaxrist
 Tags: greek, slugs, permalinks, seo, media
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,10 @@ Manual slugs are preserved by default. You can disable this option if you want G
 
 No. Changing the title of already published content does not rewrite its existing URL. If you want to change that URL, edit the slug field directly and review whether redirects are needed.
 
+= What does "Enable automatic cleanup" do? =
+
+It is the main on/off switch for the plugin. When it is enabled, Greek URL Guard creates clean Greeklish slugs and filenames for new content and uploads. When it is disabled, your settings are kept, but new slugs and filenames are not modified. This lets you pause the cleanup without deactivating the plugin.
+
 = Can I choose what the plugin handles? =
 
 Yes. In Settings > Greek URL Guard, you can choose whether the plugin handles posts, pages, public custom post types, categories, tags, public taxonomies, media filenames, and WooCommerce content when WooCommerce is active.
@@ -110,6 +114,10 @@ Greek URL Guard does not send data to external services, does not use cookies, a
 
 == Changelog ==
 
+= 1.0.2 =
+
+* Confirmed compatibility with WordPress 7.2.
+
 = 1.0.1 =
 
 * Fix WooCommerce product slugs after delayed draft publishing.
@@ -119,6 +127,10 @@ Greek URL Guard does not send data to external services, does not use cookies, a
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+
+Adds an explanation for the main setting and confirms WordPress 7.2 compatibility.
 
 = 1.0.1 =
 

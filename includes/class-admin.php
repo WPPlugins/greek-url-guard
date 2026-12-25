@@ -244,6 +244,7 @@ final class Admin {
 								<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[enabled]" value="1" <?php checked( ! empty( $settings['enabled'] ) ); ?> />
 								<?php echo esc_html__( 'Enable automatic cleanup', 'greek-url-guard' ); ?>
 							</label>
+							<p class="description"><?php echo esc_html__( 'Turns the plugin’s automatic slug and upload filename cleanup on or off. When disabled, Greek URL Guard keeps its settings but does not modify new slugs or filenames.', 'greek-url-guard' ); ?></p>
 						</td>
 					</tr>
 					<tr>
